@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Y7 Ecology Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 11-12 year olds: bright and playful but clear
+   IDEA a NZ bush field guide: the organisms students know (wētā, tūī, ruru, stoat) carry every concept
+   PICTURE a live food web of the bush, coloured by role, tap an organism to trace its arrows
+   COLOUR leaf green leads, sunshine yellow supports, coral for consumers, soil brown for decomposers, sky blue accent
+   TYPE Fredoka display + Nunito text
+   LAYOUT green title band, food web full width with info panel beside it; phone stacks title, web, panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf3,#101a14);--ink:light-dark(#13261a,#eef7ef);--soft:light-dark(#3f5647,#b7cbbd);
+--card:light-dark(#ffffff,#18271e);--line:light-dark(#d6e5d2,#2c4436);
+--leaf:light-dark(#c4ebcf,#26473a);--prod:light-dark(#a9e0b8,#8fd6a6);--cons:light-dark(#dcc8f7,#c2a9ee);
+--dec:light-dark(#bfe4f6,#9fcfe8);--sun:light-dark(#fff0a3,#eadb86);--sky:light-dark(#bcd9ff,#9cc2f2);--skyink:light-dark(#3566b0,#b3d1ff);
+--pink:light-dark(#f8c9dd,#e6a6c4);--lilac:light-dark(#dccfff,#b9a8ef);--on:#13261a;--good:light-dark(#2e8a4f,#93e2ae);--bad:light-dark(#c2493a,#ffa292)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--leaf);color:var(--ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:0}
+.hero p{font-size:19px;color:var(--ink)}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:22px}
+.key{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;background:#fff;color:#13261a}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sun);color:#2a2610;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--sun);z-index:6}
+nav a{color:inherit;text-decoration:none;font-weight:800;font-size:15px;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:#1d1a05;color:var(--sun);outline:none}
+.webbox{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;overflow:hidden}
+.fig{position:relative;min-height:440px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.panel{padding:22px;border-left:2px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.webbox p{color:var(--ink);font-size:16px;margin:0}
+.webbox p.eg{color:var(--soft)}
+.panel .tag{align-self:flex-start;border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;color:var(--on)}
+.decstrip{grid-column:1/-1;background:color-mix(in srgb,var(--dec) 18%,var(--card));padding:12px 22px;font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.decstrip b{color:var(--ink)}
+@media(max-width:760px){.webbox{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:2px dashed var(--line)}.fig{min-height:400px}}
+.sec h2 .n{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:var(--sun);color:#1d1a05;font-size:.7em;margin-right:10px;vertical-align:.12em}
+.alt{background:color-mix(in srgb,var(--sun) 40%,var(--bg))}
+.alt2{background:color-mix(in srgb,var(--sky) 30%,var(--bg))}
+.alt3{background:color-mix(in srgb,var(--pink) 30%,var(--bg))}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:820px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.role{border-width:0;border-top:10px solid var(--c);}
+.role h3{color:var(--ink)}
+.eg{font-size:15px;color:var(--soft)}
+.big{font-size:19px;font-weight:700}
+button{font:800 16px Nunito,sans-serif;border:0;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button:hover{filter:brightness(1.15)}button:focus-visible{outline:3px solid var(--skyink);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.q{margin:14px 0}
+.q details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.q summary{cursor:pointer;font-weight:800}
+.q details p{margin:10px 0 0}
+.arrowdemo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin:12px 0}
+.pill{border-radius:14px;padding:6px 14px;color:var(--on);white-space:nowrap}
+.arr{font-size:26px;color:var(--skyink)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bank button{background:var(--c);color:var(--on);font-size:15px;padding:8px 14px}
+.chain{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;min-height:84px;padding:14px;border:3px dashed var(--line);border-radius:18px;background:var(--card)}
+.link{display:flex;flex-direction:column;align-items:center;gap:4px}
+.link small{font-size:13px;font-weight:700;color:var(--soft)}
+.msg{font-weight:800;margin:10px 0;min-height:1.6em}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.cycle .card{position:relative;border-color:color-mix(in srgb,var(--dec) 40%,var(--line))}
+.cycle .card::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:16px;background:var(--dec);color:var(--on);font:700 15px Fredoka,sans-serif;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.cycle svg{width:100%;height:90px;display:block;margin-bottom:8px}
+@media(max-width:820px){.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.backloop{margin-top:12px;font-weight:800;color:var(--soft)}
+.adapt{border-top:10px solid var(--c);border-left-width:0;border-right-width:0;border-bottom-width:0}
+.adapt h3{color:var(--ink)}
+.camo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:24px}
+@media(max-width:820px){.camo{grid-template-columns:minmax(0,1fr)}}
+.scene{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#a9d48f}
+.scene svg{width:100%;height:100%;display:block}
+#bug{transition:stroke-width .3s}
+.found #bug{stroke:#ff2d6f;stroke-width:6px}
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:14px}
+.scard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.scard .btns{display:flex;flex-wrap:wrap;gap:6px}
+.scard .btns button{font-size:14px;padding:6px 12px;min-height:38px;background:transparent;color:var(--ink);border:2px solid var(--line)}
+.scard.right{border-color:var(--good)}.scard.wrong{border-color:var(--bad)}
+.scard .fb{font-size:14px;font-weight:800}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:2px solid var(--line);vertical-align:top;font-size:16px}
+th{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;background:color-mix(in srgb,var(--pink) 14%,var(--card))}
+.sym{font:700 20px Fredoka,sans-serif;white-space:nowrap}
+.plus{color:var(--good)}.minus{color:var(--bad)}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:3px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:6px 12px}.stack td::before{content:attr(data-l);font-weight:800;color:var(--soft)}}
+.ppfig{position:relative;height:260px;background:var(--card);border-radius:20px;border:2px solid var(--line)}
+.ppfig svg{position:absolute;inset:0;width:100%;height:100%}
+.claim{background:var(--card);border-radius:24px;border:3px solid var(--lilac);padding:clamp(18px,3vw,30px);margin-bottom:28px}
+.claimtext{font:600 clamp(22px,3vw,30px)/1.2 Fredoka,sans-serif;background:var(--sun);color:#1d1a05;border-radius:16px;padding:14px 18px;margin:6px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step h4{font:600 18px Fredoka,sans-serif;margin:0 0 4px;color:var(--skyink)}
+.step p{font-size:15px;color:var(--soft);margin:0 0 6px}
+textarea{width:100%;min-height:96px;font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.model{margin-top:16px}
+.model summary{cursor:pointer;font-weight:800;color:var(--skyink)}
+.model div{margin-top:10px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sky) 10%,var(--card))}
+.scaffold{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+@media(max-width:820px){.scaffold{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scaffold div{background:var(--lilac);color:var(--on);border-radius:16px;padding:14px;font-size:15px}
+.scaffold b{display:block;font:600 20px Fredoka,sans-serif}
+.quiz .qq{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quiz .opts button{background:transparent;color:var(--ink);border:2px solid var(--line);font-size:15px}
+.quiz .opts button.r{background:var(--prod);color:var(--on);border-color:var(--good)}
+.quiz .opts button.w{background:var(--pink);color:var(--on);border-color:var(--bad)}
+.score{font:700 26px Fredoka,sans-serif}
+footer{background:var(--leaf);color:var(--ink);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Year 7 Ecology Revision</h1>
+        <p>Who eats who in the New Zealand bush, how living things survive, and how they depend on each other.</p>
+      </div>
+      <div class="key">
+        <span class="chip"><span class="dot" style="background:var(--prod)"></span>Producer</span>
+        <span class="chip"><span class="dot" style="background:var(--cons)"></span>Consumer</span>
+        <span class="chip"><span class="dot" style="background:var(--dec)"></span>Decomposer</span>
+      </div>
+    </div>
+    <div class="webbox">
+      <div class="fig" id="web" aria-label="Food web of the New Zealand bush"></div>
+      <div class="panel" id="info"></div>
+      <div class="decstrip"><b>Decomposers</b> fungi, bacteria and earthworms break down dead plants, dead animals and droppings from every level of this web.</div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#roles">Roles</a><a href="#chains">Food chains</a><a href="#decomposers">Decomposers</a><a href="#adaptations">Adaptations</a><a href="#relationships">Relationships</a><a href="#claims">Claim to evaluate</a><a href="#quiz">Quiz</a>
+</nav>
+
+<section class="band sec" id="roles"><div class="wrap">
+  <h2><span class="n">1</span>Roles of organisms</h2>
+  <p>Every organism in an ecosystem has a job. Learn these three definitions word for word.</p>
+  <div class="grid3">
+    <div class="card role" style="--c:var(--prod)"><h3>Producer</h3><p class="big">An organism that makes its own food using energy from sunlight (photosynthesis).</p><p class="eg">Examples: harakeke (flax), māhoe tree, grass, seaweed. Producers are always at the start of a food chain.</p></div>
+    <div class="card role" style="--c:var(--cons)"><h3>Consumer</h3><p class="big">An organism that cannot make its own food, so it gets energy by eating other organisms.</p><p class="eg">Herbivores eat plants (wētā). Carnivores eat animals (ruru). Omnivores eat both (rat).</p></div>
+    <div class="card role" style="--c:var(--dec)"><h3>Decomposer</h3><p class="big">An organism that breaks down dead plants, dead animals and waste, returning nutrients to the soil.</p><p class="eg">Examples: fungi (mushrooms), bacteria, earthworms.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="q"><details><summary>Is a mushroom a producer? Why or why not?</summary><p>No. A mushroom is a fungus, a decomposer. It is not green, cannot photosynthesise and gets its food by breaking down dead material.</p></details></div>
+    <div class="q"><details><summary>Primary, secondary, tertiary consumer: what do they mean?</summary><p>Primary consumers eat producers. Secondary consumers eat primary consumers. Tertiary consumers eat secondary consumers.</p></details></div>
+  </div>
+</div></section>
+
+<section class="band sec alt" id="chains"><div class="wrap">
+  <h2><span class="n">2</span>Food chains and food webs</h2>
+  <div class="grid2">
+    <div>
+      <h3>What do the arrows mean?</h3>
+      <p>The arrow points from the organism being eaten <b>to</b> the organism that eats it. It shows the direction <b>energy flows</b>. Read it as “is eaten by”.</p>
+      <div class="arrowdemo"><span class="pill" style="background:var(--prod)">Māhoe leaves</span><span class="arr">→</span><span class="pill" style="background:var(--cons)">Wētā</span><span class="arr">→</span><span class="pill" style="background:var(--cons)">Ruru</span></div>
+      <p>“Māhoe leaves are eaten by the wētā, which is eaten by the ruru.” Energy from the sun goes into the leaves, then the wētā, then the ruru.</p>
+      <p><b>Common mistake:</b> drawing the arrow from the eater to the food. The arrow is <i>not</i> “eats”. It always points towards the mouth that is doing the eating.</p>
+      <h3 style="margin-top:20px">Food chain vs food web</h3>
+      <p>A <b>food chain</b> shows one path of energy. A <b>food web</b> joins lots of food chains together, because most animals eat more than one thing. Tap an organism in the web at the top of the page to see all its arrows.</p>
+    </div>
+    <div>
+      <h3>Build a food chain</h3>
+      <p>Tap organisms in order, starting with a producer. Every link must match an arrow in the bush food web.</p>
+      <div class="bank" id="bank"></div>
+      <div class="chain" id="chain"></div>
+      <div class="msg" id="chainmsg"></div>
+      <button class="ghost" id="undo">Undo</button> <button class="ghost" id="clear">Start again</button>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="q"><details><summary>Using the web: what would happen to wētā numbers if all the rats were removed?</summary><p>Wētā numbers would probably go up, because fewer predators are eating them. Ruru and stoats might eat more wētā or kererū instead, because they have lost a food source.</p></details></div>
+    <div class="q"><details><summary>Name an organism that is both a primary and a secondary consumer.</summary><p>Tūī: it drinks flax nectar (primary consumer) and eats caterpillars (secondary consumer). The rat is another one.</p></details></div>
+    <div class="q"><details><summary>Why do food chains always start with a producer?</summary><p>Producers are the only organisms that capture energy from the sun. All the energy in the chain comes from them.</p></details></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="decomposers"><div class="wrap">
+  <h2><span class="n">3</span>Decomposers: the recyclers</h2>
+  <p>Without decomposers, dead leaves and bodies would pile up and the nutrients locked inside them would never be used again. Decomposers <b>recycle nutrients</b> back into the soil so plants can absorb them through their <b>roots</b> and use them for <b>growth</b>.</p>
+  <div class="cycle">
+    <div class="card"><svg viewBox="0 0 120 90"><path d="M20 70 Q60 10 100 70 Q60 55 20 70Z" fill="#b8742a"/><path d="M20 70 L95 62" stroke="#6b3f12" stroke-width="3"/></svg><b>A leaf falls or an animal dies.</b> Its body contains nutrients like nitrogen.</div>
+    <div class="card"><svg viewBox="0 0 120 90"><rect x="56" y="45" width="8" height="35" rx="3" fill="#efe2c8"/><path d="M30 50 Q60 5 90 50Z" fill="#c9442b"/><circle cx="50" cy="35" r="4" fill="#fff"/><circle cx="70" cy="30" r="5" fill="#fff"/><path d="M10 82 q15 -8 30 0 t30 0 t30 0" stroke="#d98aa0" stroke-width="7" fill="none" stroke-linecap="round"/></svg><b>Decomposers break it down.</b> Fungi, bacteria and worms feed on the dead material.</div>
+    <div class="card"><svg viewBox="0 0 120 90"><rect width="120" height="90" rx="10" fill="#7a5230"/><g fill="#ffd02b"><circle cx="20" cy="25" r="5"/><circle cx="55" cy="45" r="5"/><circle cx="90" cy="20" r="5"/><circle cx="35" cy="70" r="5"/><circle cx="80" cy="65" r="5"/><circle cx="105" cy="50" r="4"/></g></svg><b>Nutrients are released into the soil.</b> They dissolve in soil water.</div>
+    <div class="card"><svg viewBox="0 0 120 90"><path d="M60 50 V10" stroke="#1b9a47" stroke-width="5"/><path d="M60 25 Q40 10 30 22 Q45 32 60 25Z M60 18 Q80 2 92 14 Q78 26 60 18Z" fill="#1b9a47"/><rect y="50" width="120" height="40" fill="#7a5230"/><path d="M60 50 v20 M60 60 l-18 18 M60 60 l18 16 M60 68 l-8 16" stroke="#efe2c8" stroke-width="3" fill="none"/></svg><b>Plants absorb nutrients through their roots</b> and use them to grow.</div>
+  </div>
+  <p class="backloop">↻ The plant is eaten or dies, and the cycle starts again.</p>
+  <div class="grid3">
+    <div class="q"><details><summary>What is a decomposer?</summary><p>An organism that breaks down dead plants, dead animals and waste (like droppings), returning nutrients to the soil. Examples: fungi, bacteria, earthworms.</p></details></div>
+    <div class="q"><details><summary>Why are decomposers important to an ecosystem?</summary><p>They recycle nutrients. The nutrients go back into the soil, plants absorb them through their roots and use them for growth. Healthy plants feed the rest of the food web. They also clear away dead material.</p></details></div>
+    <div class="q"><details><summary>Predict: what would happen if all decomposers disappeared?</summary><p>Dead material would build up. Nutrients would stay locked in it, the soil would run out of nutrients, plants would grow poorly, and so every consumer would have less food.</p></details></div>
+  </div>
+</div></section>
+
+<section class="band sec alt2" id="adaptations"><div class="wrap">
+  <h2><span class="n">4</span>Adaptations</h2>
+  <p>An <b>adaptation</b> is a feature or behaviour that helps an organism <b>survive and reproduce</b> in its environment. Organisms with useful adaptations are more likely to live long enough to have offspring, who inherit those features.</p>
+  <div class="grid3">
+    <div class="card adapt" style="--c:var(--sky)"><h3>Structural</h3><p><b>A physical body part or shape</b>: what it looks like.</p><p class="eg">Kiwi's nostrils at the tip of its long beak to smell worms underground. A ruru's huge eyes to see in the dark. Thick fur or blubber.</p></div>
+    <div class="card adapt" style="--c:var(--cons)"><h3>Behavioural</h3><p><b>Something the organism does</b>: how it acts.</p><p class="eg">Ruru hunt at night when prey is active. Birds migrate to warmer places. Penguins huddle together to keep warm.</p></div>
+    <div class="card adapt" style="--c:var(--pink)"><h3>Physiological</h3><p><b>A process inside the body</b>: how its body works.</p><p class="eg">Alpine wētā survive being frozen solid in winter. Spiders make venom. Humans sweat to cool down.</p></div>
+  </div>
+
+  <div class="camo">
+    <div class="scene" id="scene" role="img" aria-label="A branch with a hidden stick insect">
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8e6b0"/><stop offset="1" stop-color="#93c47d"/></linearGradient></defs>
+        <rect width="400" height="250" fill="url(#g1)"/>
+        <g fill="#7fb36a" opacity=".5"><ellipse cx="60" cy="40" rx="50" ry="22"/><ellipse cx="330" cy="200" rx="70" ry="28"/><ellipse cx="250" cy="30" rx="40" ry="16"/></g>
+        <g stroke="#7a5532" stroke-linecap="round" fill="none">
+          <path d="M-10 160 Q120 140 230 120 T420 70" stroke-width="12"/>
+          <path d="M120 145 L170 60" stroke-width="6"/><path d="M230 120 L300 200" stroke-width="6"/>
+          <path d="M300 92 L360 30" stroke-width="5"/><path d="M60 155 L30 230" stroke-width="5"/>
+          <path d="M150 90 L200 75" stroke-width="3"/><path d="M270 170 L320 165" stroke-width="3"/>
+        </g>
+        <g id="bug" stroke="#80592f" stroke-linecap="round" fill="none">
+          <path d="M262 168 L332 138" stroke-width="5"/>
+          <path d="M285 158 L278 140 M285 158 L292 176 M305 150 L300 128 M305 150 L318 166 M318 144 L330 126 M318 144 L334 160" stroke-width="1.6"/>
+          <path d="M332 138 L352 120 M332 138 L355 132" stroke-width="1.2"/>
+        </g>
+        <g fill="#2f6b22"><path d="M170 60 q20 -20 35 -5 q-18 14 -35 5Z"/><path d="M300 200 q24 -4 30 14 q-22 6 -30 -14Z"/><path d="M360 30 q16 -18 30 -2 q-16 12 -30 2Z"/></g>
+      </svg>
+    </div>
+    <div>
+      <h3>Camouflage example: the stick insect</h3>
+      <p>There is a stick insect hiding on this branch. Can you find it?</p>
+      <p>NZ stick insects have a <b>long, thin, brown or green body</b> that looks just like a twig (structural adaptation). They also <b>stay still in the day and sway gently</b> like a twig in the wind (behavioural adaptation).</p>
+      <p><b>How it helps survival:</b> predators like birds and geckos don't notice it, so it is less likely to be eaten and more likely to live long enough to reproduce.</p>
+      <button id="reveal">Show me the stick insect</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px">Sort the adaptations</h3>
+  <p>Is each one structural, behavioural or physiological? <span id="sortscore"></span></p>
+  <div class="sort" id="sort"></div>
+  <div class="q" style="margin-top:20px"><details><summary>Exam tip: how do I explain how an adaptation helps survival?</summary><p>Use three parts: <b>name the feature</b> → <b>what it does</b> → <b>how this helps it survive</b>. Example: “The ruru has large forward-facing eyes, which let in lots of light so it can see in the dark. This helps it find and catch prey at night, so it gets enough food to survive.”</p></details></div>
+</div></section>
+
+<section class="band sec alt3" id="relationships"><div class="wrap">
+  <h2><span class="n">5</span>Interrelationships</h2>
+  <p>Organisms in an ecosystem affect each other. Each relationship has <b>costs</b> (disadvantages) and <b>benefits</b> (advantages) for the organisms involved. <span class="plus sym">+</span> means helped, <span class="minus sym">−</span> means harmed.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Relationship</th><th>Example</th><th>Organism 1</th><th>Organism 2</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Type"><b>Predator–prey</b> <span class="sym"><span class="plus">+</span> / <span class="minus">−</span></span><br>One animal hunts, kills and eats another.</td><td data-l="Example">Ruru (predator) and wētā (prey)</td><td data-l="Ruru"><b class="plus">Benefit:</b> gets food and energy.<br><b class="minus">Cost:</b> uses lots of energy hunting, hunts often fail, can be injured.</td><td data-l="Wētā"><b class="minus">Cost:</b> killed and eaten.<br><b class="plus">Benefit to the population:</b> predators remove weak or sick wētā and stop numbers growing so big they run out of food.</td></tr>
+      <tr><td data-l="Type"><b>Mutualism</b> <span class="sym"><span class="plus">+</span> / <span class="plus">+</span></span><br>Both organisms benefit.</td><td data-l="Example">Tūī and harakeke (flax)</td><td data-l="Tūī"><b class="plus">Benefit:</b> gets sugary nectar for energy.<br><b class="minus">Cost:</b> spends time and energy flying between flowers.</td><td data-l="Flax"><b class="plus">Benefit:</b> pollen sticks to the tūī's head and is carried to other flowers, so the flax is pollinated and makes seeds.<br><b class="minus">Cost:</b> uses energy to make nectar.</td></tr>
+      <tr><td data-l="Type"><b>Parasitism</b> <span class="sym"><span class="plus">+</span> / <span class="minus">−</span></span><br>One organism (parasite) lives on or in another (host) and harms it.</td><td data-l="Example">Flea on a dog, tapeworm in a sheep</td><td data-l="Parasite"><b class="plus">Benefit:</b> gets food (blood or digested food) and a warm place to live.<br><b class="minus">Cost:</b> if the host dies, the parasite loses its home and food, so it usually doesn't kill it.</td><td data-l="Host"><b class="minus">Cost:</b> loses nutrients or blood, gets itchy, sick or weak.<br>No benefit.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:28px">
+    <div>
+      <h3>Predator and prey populations</h3>
+      <div class="ppfig" id="pp" aria-label="Graph of predator and prey numbers over time"></div>
+    </div>
+    <div>
+      <p style="margin-top:36px">The numbers of predators and prey go up and down in a cycle:</p>
+      <p>1. Lots of wētā means plenty of food, so more ruru survive and breed.<br>2. More ruru eat more wētā, so wētā numbers fall.<br>3. With less food, ruru numbers fall too.<br>4. With fewer ruru, wētā numbers rise again.</p>
+      <p>The predator line always peaks <b>a little after</b> the prey line, because predators need time to breed.</p>
+      <div class="q"><details><summary>Mutualism or parasitism? A lichen is a fungus and an alga living together. The alga makes food; the fungus gives shelter and water.</summary><p>Mutualism, because both organisms benefit (+ / +).</p></details></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="claims"><div class="wrap">
+  <h2><span class="n">6</span>Claim to evaluate</h2>
+  <p>A claim is a statement someone thinks is true. To <b>evaluate</b> it, you look at evidence on <b>both sides</b> and then make a judgement. Use this structure every time.</p>
+  <div class="scaffold">
+    <div><b>1. Explain</b>Put the claim in your own words and define the key science words.</div>
+    <div><b>2. Supports</b>Give evidence or examples that agree with the claim.</div>
+    <div><b>3. Against</b>Give evidence, examples or limits that disagree with it.</div>
+    <div><b>4. Judge</b>Agree, disagree or partly agree, and give your strongest reason.</div>
+  </div>
+  <div id="claimlist"></div>
+  <p class="eg">Your writing saves in this browser only.</p>
+</div></section>
+
+<section class="band sec alt" id="quiz"><div class="wrap quiz">
+  <h2><span class="n">7</span>Quick quiz</h2>
+  <p class="score" id="score">Score: 0 / 0</p>
+  <div id="qz"></div>
+  <button class="ghost" id="qreset">Reset quiz</button>
+</div></section>
+
+<footer class="band"><div class="wrap">Year 7 Science · Ecology revision. Examples use New Zealand bush organisms. Food web simplified for revision.</div></footer>
+
+<script>
+{
+const O={leaves:{n:"Māhoe leaves",r:"P",l:0,i:"Makes its own food by photosynthesis."},nectar:{n:"Flax nectar",r:"P",l:0,i:"Harakeke flowers make sugary nectar using energy from sunlight."},fruit:{n:"Fruit & seeds",r:"P",l:0,i:"Made by trees such as tawa and kahikatea."},
+weta:{n:"Wētā",r:"C",l:1,i:"Herbivore. Primary consumer."},cat:{n:"Caterpillar",r:"C",l:1,i:"Herbivore. Primary consumer."},possum:{n:"Possum",r:"C",l:1,i:"Introduced pest. Mostly a herbivore here."},kereru:{n:"Kererū",r:"C",l:1,i:"Native pigeon. Herbivore that eats fruit and leaves."},
+tui:{n:"Tūī",r:"C",l:2,i:"Primary consumer (nectar) and secondary consumer (caterpillars)."},rat:{n:"Rat",r:"C",l:2,i:"Omnivore. Introduced pest."},
+ruru:{n:"Ruru",r:"C",l:3,i:"Morepork owl. Carnivore that hunts at night."},stoat:{n:"Stoat",r:"C",l:3,i:"Introduced predator. Carnivore. Top of this web."}};
+const E=[["leaves","weta"],["leaves","cat"],["leaves","possum"],["leaves","kereru"],["fruit","kereru"],["fruit","possum"],["fruit","rat"],["nectar","tui"],["cat","tui"],["weta","rat"],["cat","rat"],["weta","ruru"],["rat","ruru"],["rat","stoat"],["kereru","stoat"],["tui","stoat"]];
+const has=(a,b)=>E.some(e=>e[0]==a&&e[1]==b);
+const col=r=>r=="P"?"var(--prod)":"var(--cons)";
+let sel=null;
+const web=document.getElementById("web"),info=document.getElementById("info");
+const rows=[0,1,2,3].map(l=>Object.keys(O).filter(k=>O[k].l==l));
+function drawWeb(){const W=web.clientWidth,H=web.clientHeight,pad=22,nh=40,pos={};
+ rows.forEach((ks,l)=>{const y=H-pad-nh/2-l*(H-2*pad-nh)/3;ks.forEach((k,i)=>{const w=Math.min(140,W/ks.length-12);pos[k]={x:(i+.5)*W/ks.length,y,w}})});
+ const lit=e=>!sel||e[0]==sel||e[1]==sel;
+ let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--skyink)"/></marker></defs>`;
+ E.forEach(e=>{const a=pos[e[0]],b=pos[e[1]],on=sel&&lit(e);s+=`<line x1="${a.x}" y1="${a.y-nh/2}" x2="${b.x}" y2="${b.y+nh/2+2}" stroke="${on?"var(--skyink)":"var(--soft)"}" stroke-width="${on?4:2}" opacity="${lit(e)?(on?1:.7):.12}" marker-end="url(#${on?"ah2":"ah"})"/>`});
+ Object.keys(pos).forEach(k=>{const p=pos[k],o=O[k],dim=sel&&k!=sel&&!E.some(e=>(e[0]==sel&&e[1]==k)||(e[1]==sel&&e[0]==k));
+  s+=`<g data-k="${k}" style="cursor:pointer" opacity="${dim?.3:1}" tabindex="0" role="button" aria-label="${o.n}"><rect x="${p.x-p.w/2}" y="${p.y-nh/2}" width="${p.w}" height="${nh}" rx="14" fill="${col(o.r)}" stroke="${k==sel?"var(--ink)":"none"}" stroke-width="3"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="var(--on)" style="stroke:none">${o.n}</text></g>`});
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.innerHTML=s;web.replaceChildren(svg);
+ svg.querySelectorAll("g[data-k]").forEach(g=>{const f=()=>{sel=sel==g.dataset.k?null:g.dataset.k;drawWeb();showInfo()};g.onclick=f;g.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();f()}}});}
+function showInfo(){if(!sel){info.innerHTML=`<h3>Tap an organism</h3><p>See what it eats and what eats it. Arrows point from the food to the eater: the way energy flows.</p><p class="eg">Try the rat: it has the most arrows.</p>`;return}
+ const o=O[sel],eats=E.filter(e=>e[1]==sel).map(e=>O[e[0]].n),by=E.filter(e=>e[0]==sel).map(e=>O[e[1]].n);
+ info.innerHTML=`<span class="tag" style="background:${col(o.r)}">${o.r=="P"?"Producer":"Consumer"}</span><h3>${o.n}</h3><p>${o.i}</p><p><b>Gets energy from:</b> ${eats.length?eats.join(", "):"the sun"}</p><p><b>Eaten by:</b> ${by.length?by.join(", "):"nothing in this web (top predator)"}</p><p class="eg">When it dies, decomposers break it down.</p>`}
+const roW=new ResizeObserver(drawWeb);roW.observe(web);showInfo();
+
+// chain builder
+const bank=document.getElementById("bank"),chainEl=document.getElementById("chain"),cm=document.getElementById("chainmsg");let chain=[];
+const lvl=["Producer","Primary consumer","Secondary consumer","Tertiary consumer","Quaternary consumer"];
+bank.innerHTML=Object.keys(O).map(k=>`<button style="--c:${col(O[k].r)}" data-k="${k}">${O[k].n}</button>`).join("");
+function renderChain(msg,ok){chainEl.innerHTML=chain.length?chain.map((k,i)=>`${i?'<span class="arr" style="align-self:center">→</span>':""}<div class="link"><span class="pill" style="background:${col(O[k].r)}">${O[k].n}</span><small>${lvl[i]||""}</small></div>`).join(""):`<span class="eg">Your food chain appears here.</span>`;cm.className="msg "+(ok?"ok":"no");cm.textContent=msg||""}
+bank.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const k=b.dataset.k;
+ if(!chain.length){if(O[k].r!="P")return renderChain("Start with a producer: food chains begin with the organism that captures the sun's energy.",0);chain=[k];return renderChain("Good start. What eats "+O[k].n+"?",1)}
+ const last=chain[chain.length-1];if(!has(last,k))return renderChain(`No arrow from ${O[last].n} to ${O[k].n} in this web. Try another.`,0);
+ chain.push(k);const end=!E.some(e=>e[0]==k);renderChain(end?`Complete! ${chain.length} links. ${O[k].n} is the top of this chain.`:`Correct: ${O[last].n} is eaten by ${O[k].n}. Keep going or stop here.`,1)};
+document.getElementById("undo").onclick=()=>{chain.pop();renderChain("",1)};
+document.getElementById("clear").onclick=()=>{chain=[];renderChain("",1)};renderChain("",1);
+
+// camouflage
+document.getElementById("reveal").onclick=ev=>{const s=document.getElementById("scene");s.classList.toggle("found");ev.target.textContent=s.classList.contains("found")?"Hide it again":"Show me the stick insect"};
+
+// sort
+const T={S:"Structural",B:"Behavioural",P:"Physiological"};
+const SC=[["A kiwi has nostrils at the tip of its long beak","S"],["Ruru hunt at night","B"],["A stick insect's body is shaped and coloured like a twig","S"],["Alpine wētā can survive being frozen","P"],["Penguins huddle together in winter","B"],["Seals have a thick layer of blubber","S"],["Humans sweat to cool down","P"],["A stick insect sways like a twig in the wind","B"],["Desert kangaroo rats make very concentrated urine to save water","P"]];
+const sortEl=document.getElementById("sort"),ss=document.getElementById("sortscore");let done={};
+function renderSort(){sortEl.innerHTML=SC.map((c,i)=>`<div class="scard ${done[i]==null?"":done[i]==c[1]?"right":"wrong"}"><span>${c[0]}</span><div class="btns">${Object.keys(T).map(t=>`<button data-i="${i}" data-t="${t}">${T[t]}</button>`).join("")}</div><span class="fb ${done[i]==c[1]?"ok":"no"}">${done[i]==null?"":done[i]==c[1]?"Correct!":"Not quite, try again"}</span></div>`).join("");
+ const n=Object.keys(done).filter(i=>done[i]==SC[i][1]).length;ss.innerHTML=`<b>${n} / ${SC.length} correct</b>`}
+sortEl.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;done[b.dataset.i]=b.dataset.t;renderSort()};renderSort();
+
+// predator-prey graph
+const pp=document.getElementById("pp");
+function drawPP(){const W=pp.clientWidth,H=pp.clientHeight,m={l:40,r:16,t:34,b:34},w=W-m.l-m.r,h=H-m.t-m.b;
+ const path=(f)=>{let d="";for(let i=0;i<=100;i++){const x=m.l+w*i/100,y=m.t+h*(1-f(i/100));d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}return d};
+ const prey=t=>.55+.38*Math.sin(t*Math.PI*4),pred=t=>.3+.2*Math.sin(t*Math.PI*4-1.2);
+ pp.innerHTML=`<svg><line x1="${m.l}" y1="${m.t+h}" x2="${m.l+w}" y2="${m.t+h}" stroke="var(--line)" stroke-width="2"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t+h}" stroke="var(--line)" stroke-width="2"/>
+ <path d="${path(prey)}" fill="none" stroke="var(--prod)" stroke-width="4"/><path d="${path(pred)}" fill="none" stroke="var(--cons)" stroke-width="4"/>
+ <text x="${m.l+w/2}" y="${H-10}" text-anchor="middle" font-size="14" fill="var(--soft)">Time →</text><text x="12" y="${m.t+h/2}" font-size="14" fill="var(--soft)" transform="rotate(-90 12 ${m.t+h/2})" text-anchor="middle">Number</text>
+ <circle cx="${m.l+8}" cy="16" r="6" fill="var(--prod)"/><text x="${m.l+20}" y="21" font-size="14" font-weight="800" fill="var(--ink)">Wētā (prey)</text>
+ <circle cx="${m.l+130}" cy="16" r="6" fill="var(--cons)"/><text x="${m.l+142}" y="21" font-size="14" font-weight="800" fill="var(--ink)">Ruru (predator)</text></svg>`}
+const roP=new ResizeObserver(drawPP);roP.observe(pp);
+
+// claims
+const CL=[
+{c:"Decomposers are not important because they don't eat living things.",
+ s:[["Explain","This claim says… A decomposer is…"],["Supports","Some people might agree because… For example…"],["Against","However… Decomposers are important because they recycle… which plants…"],["Judge","Overall I agree / disagree / partly agree because the strongest evidence is…"]],
+ m:`<p><b>Explain:</b> The claim says decomposers don't matter because they only feed on dead things. A decomposer is an organism such as a fungus, bacterium or earthworm that breaks down dead plants, animals and waste.</p><p><b>Supports:</b> It is true that decomposers don't hunt or eat living organisms, so they don't control the numbers of other animals the way predators do.</p><p><b>Against:</b> However, decomposers recycle nutrients. When they break down dead leaves and bodies, nutrients are released into the soil. Plants absorb these nutrients through their roots and use them for growth. Without decomposers the soil would run out of nutrients, plants would grow poorly and every consumer in the food web would have less food. Dead material would also pile up.</p><p><b>Judge:</b> Overall I disagree with the claim, because the whole food web depends on plants, and plants depend on the nutrients that decomposers recycle.</p>`},
+{c:"Camouflage is the best adaptation an animal can have.",
+ s:[["Explain","Camouflage is… It is a ___ adaptation because…"],["Supports","Camouflage helps survival because… For example the stick insect…"],["Against","However, camouflage doesn't help when… Other adaptations, such as…, are also important because…"],["Judge","Overall I partly agree / disagree because…"]],
+ m:`<p><b>Explain:</b> Camouflage is when an organism's colour or shape blends in with its surroundings. It is usually a structural adaptation (body colour and shape), sometimes with behaviour (keeping still).</p><p><b>Supports:</b> Camouflage helps prey avoid being seen and eaten. A stick insect looks like a twig, so birds don't notice it and it survives to reproduce. It also helps predators sneak up on prey.</p><p><b>Against:</b> Camouflage only works in the right environment: a green insect on brown bark is easy to spot. It doesn't help an animal find water, stay warm or survive cold, which other adaptations do, such as the alpine wētā surviving freezing (physiological) or penguins huddling (behavioural). Some animals survive with the opposite: bright warning colours.</p><p><b>Judge:</b> Overall I disagree. Camouflage is very useful for some animals, but the “best” adaptation depends on the organism and its environment, and animals need several adaptations working together to survive.</p>`},
+{c:"If all the stoats were removed from the NZ bush, every other organism in the food web would be better off.",
+ s:[["Explain","The claim says… A stoat is a ___ consumer that eats…"],["Supports","Some organisms would benefit, such as… because…"],["Against","However, some organisms might be worse off. For example, if there are more rats then…"],["Judge","Overall I agree / disagree / partly agree because…"]],
+ m:`<p><b>Explain:</b> The claim says removing stoats would help everything else in the web. Stoats are introduced predators (tertiary consumers) that eat rats, kererū and tūī.</p><p><b>Supports:</b> Kererū and tūī would benefit because fewer would be killed, so their populations could grow. This is why stoats are trapped in New Zealand.</p><p><b>Against:</b> Stoats also eat rats. With no stoats, rat numbers could increase. More rats would eat more wētā, caterpillars and fruit & seeds, so wētā and caterpillar numbers could fall, and fewer seeds would grow into new trees. Tūī, which eat caterpillars, could have less food. Ruru might gain extra rats to eat, but lose wētā.</p><p><b>Judge:</b> I partly agree. Native birds would be better off, but not every organism would, because in a food web a change to one population affects many others. Removing rats as well would be needed.</p>`}];
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}};
+document.getElementById("claimlist").innerHTML=CL.map((c,i)=>`<div class="claim"><h3>Claim ${i+1}</h3><div class="claimtext">“${c.c}”</div><div class="steps">${c.s.map((s,j)=>`<div class="step"><h4>${j+1}. ${s[0]}</h4><p>Starter: ${s[1]}</p><textarea id="cl${i}s${j}" aria-label="Claim ${i+1} step ${j+1}"></textarea></div>`).join("")}</div><details class="model"><summary>Show a model answer</summary><div>${c.m}</div></details></div>`).join("");
+document.querySelectorAll("#claimlist textarea").forEach(t=>{t.value=store("eco-"+t.id);t.oninput=()=>store("eco-"+t.id,t.value)});
+
+// quiz
+const QZ=[["In a food chain, what does the arrow show?",["What the animal eats","The direction energy flows","Which animal is bigger"],1],
+["Which of these is a producer?",["Mushroom","Harakeke (flax)","Wētā"],1],
+["Which organism recycles nutrients back into the soil?",["Decomposer","Predator","Herbivore"],0],
+["How do plants take in the nutrients released by decomposers?",["Through their leaves","Through their roots","From the air"],1],
+["A ruru hunting at night is what type of adaptation?",["Structural","Behavioural","Physiological"],1],
+["An alpine wētā surviving being frozen is what type of adaptation?",["Structural","Behavioural","Physiological"],2],
+["Tūī feed on flax nectar and carry its pollen. This is:",["Parasitism","Predator–prey","Mutualism"],2],
+["A flea living on a dog is an example of:",["Parasitism","Mutualism","Decomposition"],0],
+["What is a cost to a predator?",["It gets energy from food","It uses energy hunting and may get injured","It is eaten"],1]];
+const qz=document.getElementById("qz"),sc=document.getElementById("score");let ans={};
+function renderQ(){qz.innerHTML=QZ.map((q,i)=>`<div class="qq"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-i="${i}" data-j="${j}" class="${ans[i]==null?"":j==q[2]?"r":j==ans[i]?"w":""}">${o}</button>`).join("")}</div></div>`).join("");
+ const k=Object.keys(ans);sc.textContent=`Score: ${k.filter(i=>ans[i]==QZ[i][2]).length} / ${k.length}`+(k.length==QZ.length?"  · all done!":"")}
+qz.onclick=ev=>{const b=ev.target.closest("button");if(!b||ans[b.dataset.i]!=null)return;ans[b.dataset.i]=+b.dataset.j;renderQ()};
+document.getElementById("qreset").onclick=()=>{ans={};renderQ()};renderQ();
+}
+</script>
+</body>
+</html>
