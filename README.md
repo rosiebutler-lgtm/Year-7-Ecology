@@ -1,4 +1,4 @@
-# Year 7 Ecology Revision
+# Year 7 Ecosystem Interactions
 
 An interactive revision website for the Year 7 ecology topic, using New Zealand bush organisms.
 

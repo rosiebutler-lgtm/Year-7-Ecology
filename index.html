@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Y7 Ecology Revision</title>
+<title>Year 7 Ecosystem Interactions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -64,9 +64,10 @@ nav a:hover,nav a:focus-visible{background:#1d1a05;color:var(--sun);outline:none
 button{font:800 16px Nunito,sans-serif;border:0;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
 button:hover{filter:brightness(1.15)}button:focus-visible{outline:3px solid var(--skyink);outline-offset:2px}
 button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.q{margin:14px 0}
-.q details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
-.q summary{cursor:pointer;font-weight:800}
+.q{margin:14px 0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.qtext{font-weight:800}
+.q textarea{min-height:80px}
+.q summary{cursor:pointer;font-weight:800;color:var(--skyink)}
 .q details p{margin:10px 0 0}
 .arrowdemo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin:12px 0}
 .pill{border-radius:14px;padding:6px 14px;color:var(--on);white-space:nowrap}
@@ -137,7 +138,7 @@ footer{background:var(--leaf);color:var(--ink);font-size:15px}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Year 7 Ecology Revision</h1>
+        <h1>Year 7 Ecosystem Interactions</h1>
         <p>Who eats who in the New Zealand bush, how living things survive, and how they depend on each other.</p>
       </div>
       <div class="key">
@@ -167,8 +168,8 @@ footer{background:var(--leaf);color:var(--ink);font-size:15px}
     <div class="card role" style="--c:var(--dec)"><h3>Decomposer</h3><p class="big">An organism that breaks down dead plants, dead animals and waste, returning nutrients to the soil.</p><p class="eg">Examples: fungi (mushrooms), bacteria, earthworms.</p></div>
   </div>
   <div class="grid2" style="margin-top:22px">
-    <div class="q"><details><summary>Is a mushroom a producer? Why or why not?</summary><p>No. A mushroom is a fungus, a decomposer. It is not green, cannot photosynthesise and gets its food by breaking down dead material.</p></details></div>
-    <div class="q"><details><summary>Primary, secondary, tertiary consumer: what do they mean?</summary><p>Primary consumers eat producers. Secondary consumers eat primary consumers. Tertiary consumers eat secondary consumers.</p></details></div>
+    <div class="q"><label class="qtext" for="qa1">Is a mushroom a producer? Why or why not?</label><textarea id="qa1" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>No. A mushroom is a fungus, a decomposer. It is not green, cannot photosynthesise and gets its food by breaking down dead material.</p></details></div>
+    <div class="q"><label class="qtext" for="qa2">Primary, secondary, tertiary consumer: what do they mean?</label><textarea id="qa2" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>Primary consumers eat producers. Secondary consumers eat primary consumers. Tertiary consumers eat secondary consumers.</p></details></div>
   </div>
 </div></section>
 
@@ -194,9 +195,9 @@ footer{background:var(--leaf);color:var(--ink);font-size:15px}
     </div>
   </div>
   <div class="grid3" style="margin-top:22px">
-    <div class="q"><details><summary>Using the web: what would happen to wētā numbers if all the rats were removed?</summary><p>Wētā numbers would probably go up, because fewer predators are eating them. Ruru and stoats might eat more wētā or kererū instead, because they have lost a food source.</p></details></div>
-    <div class="q"><details><summary>Name an organism that is both a primary and a secondary consumer.</summary><p>Tūī: it drinks flax nectar (primary consumer) and eats caterpillars (secondary consumer). The rat is another one.</p></details></div>
-    <div class="q"><details><summary>Why do food chains always start with a producer?</summary><p>Producers are the only organisms that capture energy from the sun. All the energy in the chain comes from them.</p></details></div>
+    <div class="q"><label class="qtext" for="qa3">Using the web: what would happen to wētā numbers if all the rats were removed?</label><textarea id="qa3" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>Wētā numbers would probably go up, because fewer predators are eating them. Ruru and stoats might eat more wētā or kererū instead, because they have lost a food source.</p></details></div>
+    <div class="q"><label class="qtext" for="qa4">Name an organism that is both a primary and a secondary consumer.</label><textarea id="qa4" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>Tūī: it drinks flax nectar (primary consumer) and eats caterpillars (secondary consumer). The rat is another one.</p></details></div>
+    <div class="q"><label class="qtext" for="qa5">Why do food chains always start with a producer?</label><textarea id="qa5" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>Producers are the only organisms that capture energy from the sun. All the energy in the chain comes from them.</p></details></div>
   </div>
 </div></section>
 
@@ -211,9 +212,9 @@ footer{background:var(--leaf);color:var(--ink);font-size:15px}
   </div>
   <p class="backloop">↻ The plant is eaten or dies, and the cycle starts again.</p>
   <div class="grid3">
-    <div class="q"><details><summary>What is a decomposer?</summary><p>An organism that breaks down dead plants, dead animals and waste (like droppings), returning nutrients to the soil. Examples: fungi, bacteria, earthworms.</p></details></div>
-    <div class="q"><details><summary>Why are decomposers important to an ecosystem?</summary><p>They recycle nutrients. The nutrients go back into the soil, plants absorb them through their roots and use them for growth. Healthy plants feed the rest of the food web. They also clear away dead material.</p></details></div>
-    <div class="q"><details><summary>Predict: what would happen if all decomposers disappeared?</summary><p>Dead material would build up. Nutrients would stay locked in it, the soil would run out of nutrients, plants would grow poorly, and so every consumer would have less food.</p></details></div>
+    <div class="q"><label class="qtext" for="qa6">What is a decomposer?</label><textarea id="qa6" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>An organism that breaks down dead plants, dead animals and waste (like droppings), returning nutrients to the soil. Examples: fungi, bacteria, earthworms.</p></details></div>
+    <div class="q"><label class="qtext" for="qa7">Why are decomposers important to an ecosystem?</label><textarea id="qa7" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>They recycle nutrients. The nutrients go back into the soil, plants absorb them through their roots and use them for growth. Healthy plants feed the rest of the food web. They also clear away dead material.</p></details></div>
+    <div class="q"><label class="qtext" for="qa8">Predict: what would happen if all decomposers disappeared?</label><textarea id="qa8" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>Dead material would build up. Nutrients would stay locked in it, the soil would run out of nutrients, plants would grow poorly, and so every consumer would have less food.</p></details></div>
   </div>
 </div></section>
 
@@ -280,7 +281,7 @@ footer{background:var(--leaf);color:var(--ink);font-size:15px}
       <p style="margin-top:36px">The numbers of predators and prey go up and down in a cycle:</p>
       <p>1. Lots of wētā means plenty of food, so more ruru survive and breed.<br>2. More ruru eat more wētā, so wētā numbers fall.<br>3. With less food, ruru numbers fall too.<br>4. With fewer ruru, wētā numbers rise again.</p>
       <p>The predator line always peaks <b>a little after</b> the prey line, because predators need time to breed.</p>
-      <div class="q"><details><summary>Mutualism or parasitism? A lichen is a fungus and an alga living together. The alga makes food; the fungus gives shelter and water.</summary><p>Mutualism, because both organisms benefit (+ / +).</p></details></div>
+      <div class="q"><label class="qtext" for="qa9">Mutualism or parasitism? A lichen is a fungus and an alga living together. The alga makes food; the fungus gives shelter and water.</label><textarea id="qa9" class="qa" placeholder="Type your answer here..."></textarea><details><summary>Check your answer</summary><p>Mutualism, because both organisms benefit (+ / +).</p></details></div>
     </div>
   </div>
 </div></section>
@@ -305,7 +306,7 @@ footer{background:var(--leaf);color:var(--ink);font-size:15px}
   <button class="ghost" id="qreset">Reset quiz</button>
 </div></section>
 
-<footer class="band"><div class="wrap">Year 7 Science · Ecology revision. Examples use New Zealand bush organisms. Food web simplified for revision.</div></footer>
+<footer class="band"><div class="wrap">Year 7 Science · Ecosystem interactions. Examples use New Zealand bush organisms. Food web simplified for revision.</div></footer>
 
 <script>
 {
@@ -398,6 +399,7 @@ function renderQ(){qz.innerHTML=QZ.map((q,i)=>`<div class="qq"><b>${i+1}. ${q[0]
  const k=Object.keys(ans);sc.textContent=`Score: ${k.filter(i=>ans[i]==QZ[i][2]).length} / ${k.length}`+(k.length==QZ.length?"  · all done!":"")}
 qz.onclick=ev=>{const b=ev.target.closest("button");if(!b||ans[b.dataset.i]!=null)return;ans[b.dataset.i]=+b.dataset.j;renderQ()};
 document.getElementById("qreset").onclick=()=>{ans={};renderQ()};renderQ();
+document.querySelectorAll(".qa").forEach(t=>{t.value=store("eco-"+t.id);t.oninput=()=>store("eco-"+t.id,t.value)});
 }
 </script>
 </body>
